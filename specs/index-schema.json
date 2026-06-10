@@ -1,0 +1,99 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "FunctionIndex",
+    "description": "Auto-generated index of all available functions in the OpenCalcForge repository.",
+    "type": "object",
+    "required": [
+        "generated_at",
+        "functions"
+    ],
+    "properties": {
+        "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 timestamp of when the index was generated."
+        },
+        "functions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "path",
+                    "member",
+                    "configuration",
+                    "id",
+                    "version",
+                    "status",
+                    "description",
+                    "languages"
+                ],
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "Repo-relative path to the calculation folder.",
+                        "example": "functions/beam/simply-supported/support-reactions"
+                    },
+                    "member": {
+                        "type": "string",
+                        "description": "Structural member type.",
+                        "example": "beam"
+                    },
+                    "configuration": {
+                        "type": "string",
+                        "description": "Structural configuration or boundary condition.",
+                        "example": "simply-supported"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "Kebab-case function identifier."
+                    },
+                    "version": {
+                        "type": "string",
+                        "description": "Semantic version from metadata.json."
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "experimental",
+                            "reviewed",
+                            "verified",
+                            "authoritative"
+                        ]
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "domains": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "related": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "languages": {
+                        "type": "array",
+                        "description": "Languages with an implementation in this calculation folder.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "example": [
+                            "python",
+                            "csharp"
+                        ]
+                    },
+                    "references": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

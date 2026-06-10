@@ -1,0 +1,120 @@
+[
+    {
+        "description": "Full-span UDL on simply supported beam",
+        "source": "Hibbeler, Structural Analysis 10th Ed., Example 2.1",
+        "input": {
+            "span": 6.0,
+            "loads": [
+                {
+                    "type": "udl",
+                    "w": 10.0
+                }
+            ]
+        },
+        "expected": {
+            "left_reaction": 30.0,
+            "right_reaction": 30.0
+        },
+        "tolerance": 0.01
+    },
+    {
+        "description": "Point load at mid-span",
+        "source": "hand calculation",
+        "input": {
+            "span": 6.0,
+            "loads": [
+                {
+                    "type": "point_load",
+                    "P": 12.0,
+                    "a": 3.0
+                }
+            ]
+        },
+        "expected": {
+            "left_reaction": 6.0,
+            "right_reaction": 6.0
+        },
+        "tolerance": 0.001
+    },
+    {
+        "description": "Point load offset at 1/3 span",
+        "source": "hand calculation",
+        "input": {
+            "span": 6.0,
+            "loads": [
+                {
+                    "type": "point_load",
+                    "P": 12.0,
+                    "a": 2.0
+                }
+            ]
+        },
+        "expected": {
+            "left_reaction": 8.0,
+            "right_reaction": 4.0
+        },
+        "tolerance": 0.001
+    },
+    {
+        "description": "Partial UDL on left half",
+        "source": "hand calculation",
+        "input": {
+            "span": 6.0,
+            "loads": [
+                {
+                    "type": "partial_udl",
+                    "w": 10.0,
+                    "a": 0.0,
+                    "b": 3.0
+                }
+            ]
+        },
+        "expected": {
+            "left_reaction": 22.5,
+            "right_reaction": 7.5
+        },
+        "tolerance": 0.001
+    },
+    {
+        "description": "Triangular load increasing left to right",
+        "source": "hand calculation",
+        "input": {
+            "span": 6.0,
+            "loads": [
+                {
+                    "type": "triangular",
+                    "w_max": 12.0,
+                    "direction": "left-to-right"
+                }
+            ]
+        },
+        "expected": {
+            "left_reaction": 12.0,
+            "right_reaction": 24.0
+        },
+        "tolerance": 0.001
+    },
+    {
+        "description": "Superposition of UDL and centred point load",
+        "source": "hand calculation",
+        "input": {
+            "span": 6.0,
+            "loads": [
+                {
+                    "type": "udl",
+                    "w": 10.0
+                },
+                {
+                    "type": "point_load",
+                    "P": 12.0,
+                    "a": 3.0
+                }
+            ]
+        },
+        "expected": {
+            "left_reaction": 36.0,
+            "right_reaction": 36.0
+        },
+        "tolerance": 0.001
+    }
+]

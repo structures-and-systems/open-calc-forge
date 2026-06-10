@@ -1,0 +1,143 @@
+{
+    "id": "support-reactions",
+    "version": "0.1.0",
+    "status": "experimental",
+    "member": "beam",
+    "configuration": "simply-supported",
+    "domains": [
+        "beam",
+        "structural",
+        "statics"
+    ],
+    "related": [
+        "bending-moment",
+        "shear-force"
+    ],
+    "description": "Calculates vertical support reactions for a simply supported beam under one or more applied loads.",
+    "author": "",
+    "references": [
+        "Hibbeler, R.C. - Structural Analysis, 10th Ed., Chapter 2"
+    ],
+    "inputs": {
+        "span": {
+            "type": "number",
+            "description": "Beam span length",
+            "unit": "m"
+        },
+        "loads": {
+            "type": "array",
+            "description": "List of applied loads. Multiple loads are superimposed.",
+            "items": {
+                "oneOf": [
+                    {
+                        "description": "Uniformly distributed load over the full span",
+                        "properties": {
+                            "type": {
+                                "const": "udl"
+                            },
+                            "w": {
+                                "type": "number",
+                                "description": "Load intensity",
+                                "unit": "kN/m"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "w"
+                        ]
+                    },
+                    {
+                        "description": "Concentrated point load at a distance from the left support",
+                        "properties": {
+                            "type": {
+                                "const": "point_load"
+                            },
+                            "P": {
+                                "type": "number",
+                                "description": "Load magnitude",
+                                "unit": "kN"
+                            },
+                            "a": {
+                                "type": "number",
+                                "description": "Distance from left support",
+                                "unit": "m"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "P",
+                            "a"
+                        ]
+                    },
+                    {
+                        "description": "Partial UDL applied between two positions along the span",
+                        "properties": {
+                            "type": {
+                                "const": "partial_udl"
+                            },
+                            "w": {
+                                "type": "number",
+                                "description": "Load intensity",
+                                "unit": "kN/m"
+                            },
+                            "a": {
+                                "type": "number",
+                                "description": "Start position from left support",
+                                "unit": "m"
+                            },
+                            "b": {
+                                "type": "number",
+                                "description": "End position from left support",
+                                "unit": "m"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "w",
+                            "a",
+                            "b"
+                        ]
+                    },
+                    {
+                        "description": "Triangular load with zero at one end and maximum at the other",
+                        "properties": {
+                            "type": {
+                                "const": "triangular"
+                            },
+                            "w_max": {
+                                "type": "number",
+                                "description": "Peak load intensity",
+                                "unit": "kN/m"
+                            },
+                            "direction": {
+                                "type": "string",
+                                "enum": [
+                                    "left-to-right",
+                                    "right-to-left"
+                                ],
+                                "description": "Direction of load increase"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "w_max",
+                            "direction"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "outputs": {
+        "left_reaction": {
+            "type": "number",
+            "description": "Vertical reaction at the left support",
+            "unit": "kN"
+        },
+        "right_reaction": {
+            "type": "number",
+            "description": "Vertical reaction at the right support",
+            "unit": "kN"
+        }
+    }
+}

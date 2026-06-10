@@ -163,15 +163,19 @@ Example:
 ```text
 functions/
 
-├── support-reactions/
-│   ├── metadata.json
-│   └── implementations/
-│       ├── python/
-│       └── csharp/
-│
-└── beam-moment/
-    ├── metadata.json
-    └── implementations/
+└── beam/
+    └── simply-supported/
+        └── support-reactions/
+            ├── python/
+            ├── csharp/
+            └── metadata.json
+
+verification/
+
+└── beam/
+    └── simply-supported/
+        └── support-reactions/
+            └── reference-cases.json
 ```
 
 ---
@@ -228,7 +232,7 @@ See the documentation in `/docs` for contribution guidelines and project standar
 
 ## Licence / License
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE.md) file for details.
 
 Copyright © 2026 OpenCalcForge Contributors. All rights reserved.
 

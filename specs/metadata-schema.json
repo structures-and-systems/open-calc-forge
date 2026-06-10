@@ -1,0 +1,115 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "FunctionMetadata",
+    "type": "object",
+    "required": [
+        "id",
+        "version",
+        "status",
+        "description",
+        "inputs",
+        "outputs"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "description": "Unique kebab-case identifier for the function.",
+            "example": "support-reactions"
+        },
+        "version": {
+            "type": "string",
+            "description": "Semantic version.",
+            "example": "0.1.0"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "experimental",
+                "reviewed",
+                "verified",
+                "authoritative"
+            ],
+            "description": "Verification maturity level."
+        },
+        "description": {
+            "type": "string",
+            "description": "Short description of what the function calculates."
+        },
+        "author": {
+            "type": "string"
+        },
+        "member": {
+            "type": "string",
+            "description": "Structural member type this calculation applies to.",
+            "example": "beam"
+        },
+        "configuration": {
+            "type": "string",
+            "description": "Structural configuration or boundary condition.",
+            "example": "simply-supported"
+        },
+        "domains": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Domain tags for machine querying (e.g. beam, structural, statics)."
+        },
+        "related": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "IDs of related calculations (e.g. bending-moment, shear-force)."
+        },
+        "references": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Engineering references (textbooks, codes, published examples)."
+        },
+        "inputs": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "object",
+                "required": [
+                    "type",
+                    "description"
+                ],
+                "properties": {
+                    "type": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "unit": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "outputs": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "object",
+                "required": [
+                    "type",
+                    "description"
+                ],
+                "properties": {
+                    "type": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "unit": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}

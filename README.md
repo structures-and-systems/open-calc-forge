@@ -6,6 +6,9 @@ OpenCalcForge is a community-driven project that aims to build a reusable, verif
 
 The project focuses on **small, composable engineering functions** that can be executed consistently through a standard CLI interface and integrated into a wide variety of tools and workflows.
 
+Read the full vision here:
+[Vision and Philosophy](docs/VISION.md)
+
 Examples include:
 
 - Support reactions
@@ -21,7 +24,6 @@ OpenCalcForge does **not** prescribe engineering workflows, design methodologies
 Instead, it provides a foundation that others can build upon.
 
 This project provides implementations of engineering calculations. **Users are responsible for verifying suitability for their use case.**
-
 
 ---
 
@@ -50,10 +52,6 @@ OpenCalcForge aims to create a shared ecosystem of engineering calculations that
 - Easy to integrate
 
 OpenCalcForge exists because many engineering calculations are repeatedly recreated across spreadsheets, internal tools, and software systems despite being based on the same established equations.
-
-Read the full vision here:
-
-[Vision and Philosophy](docs/VISION.md)
 
 ---
 

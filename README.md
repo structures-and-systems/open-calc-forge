@@ -49,6 +49,12 @@ OpenCalcForge aims to create a shared ecosystem of engineering calculations that
 - Verifiable
 - Easy to integrate
 
+OpenCalcForge exists because many engineering calculations are repeatedly recreated across spreadsheets, internal tools, and software systems despite being based on the same established equations.
+
+Read the full vision here:
+
+[Vision and Philosophy](docs/VISION.md)
+
 ---
 
 ## Project Goals
